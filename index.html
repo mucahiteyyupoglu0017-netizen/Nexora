@@ -4,47 +4,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA | Yeni Bağlantıların Dünyası</title>
+<title>NEXORA AI | The Future of Intelligence</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10091c;color:white;font-family:Arial,sans-serif}
-header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:32px;font-weight:bold;color:#d13cff}
-button{border:0;border-radius:30px;padding:15px 24px;background:linear-gradient(90deg,#d52cff,#6500e8);color:white;font-weight:bold;font-size:16px;cursor:pointer}
-main{padding:65px 8%;max-width:850px;margin:auto}
-.tag{color:#e34bdb;letter-spacing:4px;font-weight:bold}
-h1{font-size:clamp(42px,8vw,75px);line-height:1.05}
-h1 span{color:#d23cff}
-p{font-size:19px;line-height:1.7;color:#c9bfd5}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.card{margin-top:55px;padding:35px;border:1px solid #59316d;border-radius:25px;background:#21142d;text-align:center}
-.orb{width:150px;height:150px;border-radius:50%;margin:25px auto;background:radial-gradient(circle,#fa6be7,#7300ed)}
-footer{text-align:center;padding:35px;color:#a99bb8}
+body{margin:0;background:#080d1b;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a40}
+.logo{font-size:27px;font-weight:900;color:#66d9ff;letter-spacing:2px}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:#cbd5e1;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;font-weight:bold}
+.primary{background:linear-gradient(110deg,#168cff,#8b5cf6);color:white}
+.secondary{background:#18243b;color:white;border:1px solid #34435e}
+.hero{max-width:1100px;margin:auto;padding:100px 25px 65px;text-align:center}
+.tag{color:#66d9ff;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.08;margin:25px 0}
+h1 span{background:linear-gradient(90deg,#54d7ff,#a78bfa);background-clip:text;color:transparent}
+.hero p{color:#a8b5cb;font-size:18px;line-height:1.8;max-width:650px;margin:20px auto 30px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.section{max-width:1050px;margin:40px auto;padding:25px}
+.section h2{text-align:center;font-size:32px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
+.feature{background:#111b30;border:1px solid #263650;border-radius:18px;padding:25px}
+.feature .emoji{font-size:30px}
+.feature h3{margin-bottom:10px}
+.feature p{color:#a8b5cb;line-height:1.6}
+.chat{max-width:750px;margin:50px auto;background:#111b30;border:1px solid #34435e;border-radius:20px;padding:22px}
+.chat h2{text-align:left;font-size:23px}
+#messages{min-height:110px;color:#cbd5e1;line-height:1.7}
+.chat-input{display:flex;gap:8px}
+.chat input{min-width:0;flex:1;background:#080d1b;border:1px solid #34435e;border-radius:12px;padding:15px;color:white}
+footer{text-align:center;padding:40px;color:#8290a8;border-top:1px solid #202a40}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-box{width:100%;max-width:400px;background:#111b30;padding:28px;border:1px solid #34435e;border-radius:18px}
+.modal-box input{width:100%;padding:14px;margin:8px 0;background:#080d1b;color:white;border:1px solid #34435e;border-radius:10px}
+.modal-box button{width:100%;margin-top:10px}
+@media(max-width:600px){nav a{display:none}.hero{padding-top:75px}.section{padding:18px}.chat{margin:30px 15px}}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">NEXORA</div>
-<button onclick="document.getElementById('join').scrollIntoView()">Giriş yap</button>
+<nav>
+<a href="#home">Ana Sayfa</a>
+<a href="#features">Özellikler</a>
+<a href="#ai">Yapay Zekâ</a>
+<button class="secondary" onclick="openModal()">Giriş / Üyelik</button>
+</nav>
 </header>
+
 <main>
-<div class="tag">YENİ BAĞLANTILARIN DÜNYASI</div>
-<h1>Tanış. Paylaş.<br><span>Bağ kur.</span></h1>
-<p>Yeni insanlarla tanışmak, ortak ilgi alanlarını keşfetmek ve anlamlı bağlantılar kurmak için tasarlanan yeni nesil sosyal deneyim.</p>
+<section class="hero" id="home">
+<div class="tag">WELCOME TO THE FUTURE</div>
+<h1>Gelecek burada.<br><span>Gelecek NEXORA.</span></h1>
+<p>Yapay zekâ, teknoloji ve insanları tek bir dijital dünyada buluşturan yeni nesil platform.</p>
 <div class="actions">
-<button onclick="document.getElementById('join').scrollIntoView()">Ücretsiz başla →</button>
-<button onclick="document.getElementById('join').scrollIntoView()">Hesabım var</button>
+<button class="primary" onclick="document.getElementById('ai').scrollIntoView({behavior:'smooth'})">NEXORA'yı Keşfet →</button>
+<button class="secondary" onclick="openModal()">Hemen Katıl</button>
 </div>
-<div class="card">
-<h2>Yeni dünyanı keşfet</h2>
-<div class="orb"></div>
-<p>Yeni insanlar. Yeni fikirler. Yeni bağlantılar.</p>
+</section>
+
+<section class="section" id="features">
+<h2>Yeni Dijital Dünyanı Keşfet</h2>
+<div class="features">
+<div class="feature">
+<div class="emoji">🤖</div>
+<h3>Yapay Zekâ</h3>
+<p>Akıllı asistan deneyimi ve dijital çözümler.</p>
 </div>
-<div class="card" id="join">
-<h2>NEXORA'ya hoş geldin</h2>
-<p>Hesap oluşturma ve giriş sistemi çok yakında burada aktif olacak.</p>
+<div class="feature">
+<div class="emoji">🌍</div>
+<h3>Küresel Ağ</h3>
+<p>Dünyanın farklı yerlerinden insanlarla bağlantı kur.</p>
 </div>
+<div class="feature">
+<div class="emoji">🚀</div>
+<h3>Yeni Teknolojiler</h3>
+<p>Dijital dünyanın sunduğu yenilikleri keşfet.</p>
+</div>
+<div class="feature">
+<div class="emoji">🔐</div>
+<h3>Güvenli Deneyim</h3>
+<p>Güvenlik ve gizlilik odaklı bir platform hedefi.</p>
+</div>
+</div>
+</section>
+
+<section class="chat" id="ai">
+<h2>🤖 NEXORA AI Asistan</h2>
+<p style="color:#a8b5cb">Bir mesaj yaz ve demo asistanı dene.</p>
+<div id="messages">Merhaba! Ben NEXORA. Sana nasıl yardımcı olabilirim?</div>
+<div class="chat-input">
+<input id="question" placeholder="Mesajını yaz..." />
+<button class="primary" onclick="sendMessage()">Gönder</button>
+</div>
+</section>
 </main>
-<footer>© 2026 NEXORA · Yeni Bağlantıların Dünyası</footer>
+
+<footer>
+<div class="logo">NEXORA</div>
+<p>Yeni Bağlantıların Dünyası</p>
+<p>© 2026 NEXORA. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h2>NEXORA'ya Hoş Geldin</h2>
+<p style="color:#a8b5cb">Üyelik altyapısı henüz hazırlanıyor.</p>
+<input type="email" placeholder="E-posta adresin">
+<input type="password" placeholder="Şifren">
+<button class="primary" onclick="alert('Üyelik sistemi henüz etkin değil. Altyapı sonraki aşamada kurulacak.')">Devam Et</button>
+<button class="secondary" onclick="closeModal()">Kapat</button>
+</div>
+</div>
+
+<script>
+function openModal(){
+document.getElementById('modal').style.display='flex';
+}
+function closeModal(){
+document.getElementById('modal').style.display='none';
+}
+function sendMessage(){
+let q=document.getElementById('question');
+let m=document.getElementById('messages');
+if(!q.value.trim())return;
+m.innerHTML='<b>Sen:</b> '+q.value.replace(/[&<>"]/g,'')+'<br><br><b>NEXORA:</b> Demo sohbet ekranı çalışıyor. Gerçek yapay zekâ bağlantısı sonraki aşamada eklenecek.';
+q.value='';
+}
+</script>
 </body>
 </html>
