@@ -3,135 +3,164 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXORA AI | The Future of Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA - Yeni Bağlantılar</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:#fff;font-family:Arial,sans-serif}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a40}
-.logo{font-size:27px;font-weight:900;color:#66d9ff;letter-spacing:2px}
-nav{display:flex;gap:22px;align-items:center}
-nav a{color:#cbd5e1;text-decoration:none;font-size:14px}
-button{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;font-weight:bold}
-.primary{background:linear-gradient(110deg,#168cff,#8b5cf6);color:white}
-.secondary{background:#18243b;color:white;border:1px solid #34435e}
-.hero{max-width:1100px;margin:auto;padding:100px 25px 65px;text-align:center}
-.tag{color:#66d9ff;letter-spacing:3px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(42px,8vw,76px);line-height:1.08;margin:25px 0}
-h1 span{background:linear-gradient(90deg,#54d7ff,#a78bfa);background-clip:text;color:transparent}
-.hero p{color:#a8b5cb;font-size:18px;line-height:1.8;max-width:650px;margin:20px auto 30px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.section{max-width:1050px;margin:40px auto;padding:25px}
-.section h2{text-align:center;font-size:32px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
-.feature{background:#111b30;border:1px solid #263650;border-radius:18px;padding:25px}
-.feature .emoji{font-size:30px}
-.feature h3{margin-bottom:10px}
-.feature p{color:#a8b5cb;line-height:1.6}
-.chat{max-width:750px;margin:50px auto;background:#111b30;border:1px solid #34435e;border-radius:20px;padding:22px}
-.chat h2{text-align:left;font-size:23px}
-#messages{min-height:110px;color:#cbd5e1;line-height:1.7}
-.chat-input{display:flex;gap:8px}
-.chat input{min-width:0;flex:1;background:#080d1b;border:1px solid #34435e;border-radius:12px;padding:15px;color:white}
-footer{text-align:center;padding:40px;color:#8290a8;border-top:1px solid #202a40}
-.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px;z-index:5}
-.modal-box{width:100%;max-width:400px;background:#111b30;padding:28px;border:1px solid #34435e;border-radius:18px}
-.modal-box input{width:100%;padding:14px;margin:8px 0;background:#080d1b;color:white;border:1px solid #34435e;border-radius:10px}
-.modal-box button{width:100%;margin-top:10px}
-@media(max-width:600px){nav a{display:none}.hero{padding-top:75px}.section{padding:18px}.chat{margin:30px 15px}}
+body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif;padding:20px}
+main{max-width:650px;margin:35px auto}
+h1{color:#8b7cff;text-align:center;font-size:38px}
+.card{background:#18243b;padding:22px;border-radius:16px;margin:18px 0}
+input,button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:9px;font-size:16px}
+input{background:#fff;color:#111}
+button{background:#7258ed;color:white;font-weight:bold}
+button.secondary{background:#33445f}
+small{color:#a8b5cb}
+#app{display:none}
+#messages{height:260px;overflow:auto;background:#0e1728;padding:12px;border-radius:10px}
+.msg{padding:9px;margin:7px 0;background:#263754;border-radius:8px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">NEXORA</div>
-<nav>
-<a href="#home">Ana Sayfa</a>
-<a href="#features">Özellikler</a>
-<a href="#ai">Yapay Zekâ</a>
-<button class="secondary" onclick="openModal()">Giriş / Üyelik</button>
-</nav>
-</header>
-
 <main>
-<section class="hero" id="home">
-<div class="tag">WELCOME TO THE FUTURE</div>
-<h1>Gelecek burada.<br><span>Gelecek NEXORA.</span></h1>
-<p>Yapay zekâ, teknoloji ve insanları tek bir dijital dünyada buluşturan yeni nesil platform.</p>
-<div class="actions">
-<button class="primary" onclick="document.getElementById('ai').scrollIntoView({behavior:'smooth'})">NEXORA'yı Keşfet →</button>
-<button class="secondary" onclick="openModal()">Hemen Katıl</button>
-</div>
+<h1>NEXORA</h1>
+<p style="text-align:center">Yeni bağlantıların dünyasına hoş geldin.</p>
+
+<section id="auth" class="card">
+<h2>Üye ol / Giriş yap</h2>
+<input id="name" placeholder="Adın">
+<input id="email" type="email" placeholder="E-posta adresin">
+<input id="password" type="password" placeholder="Şifren">
+<button onclick="register()">Ücretsiz üye ol</button>
+<button class="secondary" onclick="login()">Giriş yap</button>
+<p id="status"></p>
 </section>
 
-<section class="section" id="features">
-<h2>Yeni Dijital Dünyanı Keşfet</h2>
-<div class="features">
-<div class="feature">
-<div class="emoji">🤖</div>
-<h3>Yapay Zekâ</h3>
-<p>Akıllı asistan deneyimi ve dijital çözümler.</p>
+<section id="app">
+<div class="card">
+<h2>Hoş geldin <span id="welcome"></span></h2>
+<button class="secondary" onclick="logout()">Çıkış yap</button>
 </div>
-<div class="feature">
-<div class="emoji">🌍</div>
-<h3>Küresel Ağ</h3>
-<p>Dünyanın farklı yerlerinden insanlarla bağlantı kur.</p>
-</div>
-<div class="feature">
-<div class="emoji">🚀</div>
-<h3>Yeni Teknolojiler</h3>
-<p>Dijital dünyanın sunduğu yenilikleri keşfet.</p>
-</div>
-<div class="feature">
-<div class="emoji">🔐</div>
-<h3>Güvenli Deneyim</h3>
-<p>Güvenlik ve gizlilik odaklı bir platform hedefi.</p>
-</div>
-</div>
-</section>
-
-<section class="chat" id="ai">
-<h2>🤖 NEXORA AI Asistan</h2>
-<p style="color:#a8b5cb">Bir mesaj yaz ve demo asistanı dene.</p>
-<div id="messages">Merhaba! Ben NEXORA. Sana nasıl yardımcı olabilirim?</div>
-<div class="chat-input">
-<input id="question" placeholder="Mesajını yaz..." />
-<button class="primary" onclick="sendMessage()">Gönder</button>
+<div class="card">
+<h2>Mesajlaşma</h2>
+<input id="receiver" placeholder="Mesaj göndereceğin kişinin kullanıcı ID'si">
+<div id="messages">Mesajlar burada görünecek.</div>
+<input id="message" placeholder="Mesajını yaz">
+<button onclick="sendMessage()">Mesaj gönder</button>
+<p id="chatstatus"></p>
 </div>
 </section>
 </main>
 
-<footer>
-<div class="logo">NEXORA</div>
-<p>Yeni Bağlantıların Dünyası</p>
-<p>© 2026 NEXORA. All rights reserved.</p>
-</footer>
-
-<div class="modal" id="modal">
-<div class="modal-box">
-<h2>NEXORA'ya Hoş Geldin</h2>
-<p style="color:#a8b5cb">Üyelik altyapısı henüz hazırlanıyor.</p>
-<input type="email" placeholder="E-posta adresin">
-<input type="password" placeholder="Şifren">
-<button class="primary" onclick="alert('Üyelik sistemi henüz etkin değil. Altyapı sonraki aşamada kurulacak.')">Devam Et</button>
-<button class="secondary" onclick="closeModal()">Kapat</button>
-</div>
-</div>
-
 <script>
-function openModal(){
-document.getElementById('modal').style.display='flex';
+const SUPABASE_URL = "https://fvhaympsqeppafeatbay.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LYl1vUNNvO7YodMnbuVlkQ_pwxvfPlz";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null;
+let channel = null;
+
+function status(t){document.getElementById("status").textContent=t;}
+
+async function register(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const name=document.getElementById("name").value.trim();
+ if(!email||!password||!name){status("Ad, e-posta ve şifreyi doldur.");return;}
+ status("Kayıt yapılıyor...");
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{display_name:name}}
+ });
+ if(error){status(error.message);return;}
+ if(data.user){
+  if(data.session){
+   await db.from("profiles").upsert({id:data.user.id,display_name:name});
+   status("Kayıt başarılı.");
+   await showApp(data.user);
+  }else{
+   status("E-postana gelen doğrulama bağlantısını aç. Sonra giriş yap.");
+  }
+ }
 }
-function closeModal(){
-document.getElementById('modal').style.display='none';
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ status("Giriş yapılıyor...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){status(error.message);return;}
+ await showApp(data.user);
 }
-function sendMessage(){
-let q=document.getElementById('question');
-let m=document.getElementById('messages');
-if(!q.value.trim())return;
-m.innerHTML='<b>Sen:</b> '+q.value.replace(/[&<>"]/g,'')+'<br><br><b>NEXORA:</b> Demo sohbet ekranı çalışıyor. Gerçek yapay zekâ bağlantısı sonraki aşamada eklenecek.';
-q.value='';
+
+async function showApp(user){
+ currentUser=user;
+ document.getElementById("auth").style.display="none";
+ document.getElementById("app").style.display="block";
+ document.getElementById("welcome").textContent=
+ user.user_metadata?.display_name || user.email;
+ await db.from("profiles").upsert({
+  id:user.id,
+  display_name:user.user_metadata?.display_name || user.email
+ });
 }
+
+async function sendMessage(){
+ const receiver=document.getElementById("receiver").value.trim();
+ const content=document.getElementById("message").value.trim();
+ const out=document.getElementById("chatstatus");
+ if(!receiver||!content){out.textContent="Alıcı ID ve mesaj gerekli.";return;}
+ if(receiver===currentUser.id){out.textContent="Kendine mesaj gönderemezsin.";return;}
+ const {error}=await db.from("messages").insert({
+  sender_id:currentUser.id,
+  receiver_id:receiver,
+  content:content
+ });
+ if(error){out.textContent=error.message;return;}
+ document.getElementById("message").value="";
+ out.textContent="Mesaj gönderildi.";
+ await loadMessages();
+}
+
+async function loadMessages(){
+ const receiver=document.getElementById("receiver").value.trim();
+ if(!receiver||!currentUser)return;
+ const {data,error}=await db.from("messages")
+ .select("sender_id,receiver_id,content,created_at")
+ .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${receiver}),and(sender_id.eq.${receiver},receiver_id.eq.${currentUser.id})`)
+ .order("created_at",{ascending:true});
+ const box=document.getElementById("messages");
+ if(error){box.textContent=error.message;return;}
+ box.innerHTML="";
+ (data||[]).forEach(m=>{
+  const div=document.createElement("div");
+  div.className="msg";
+  div.textContent=(m.sender_id===currentUser.id?"Sen: ":"Karşı taraf: ")+m.content;
+  box.appendChild(div);
+ });
+ box.scrollTop=box.scrollHeight;
+}
+
+document.getElementById("receiver").addEventListener("change",async()=>{
+ await loadMessages();
+ if(channel)await db.removeChannel(channel);
+ channel=db.channel("nexora-messages")
+ .on("postgres_changes",{event:"*",schema:"public",table:"messages"},
+ async()=>await loadMessages()).subscribe();
+});
+
+async function logout(){
+ if(channel)await db.removeChannel(channel);
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("app").style.display="none";
+ document.getElementById("auth").style.display="block";
+ status("Çıkış yapıldı.");
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session)showApp(data.session.user);
+});
 </script>
 </body>
 </html>
